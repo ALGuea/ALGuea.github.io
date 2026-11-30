@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.L. Gue · Robotics simulation</title>
+  <meta name="description" content="Robot cells built and tested in physics simulation: motion planning, control, cycle time, joint torque, and payload limits.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A.L. Gue · Robotics simulation">
+  <meta property="og:description" content="Robot cells built and tested in physics simulation: motion planning, control, cycle time, joint torque, and payload limits.">
+  <meta property="og:url" content="https://alguea.github.io/">
+  <meta property="og:image" content="https://alguea.github.io/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="intro">
+    <p class="eyebrow">Robotics simulation · Motion planning</p>
+    <h1>A.L. Gue</h1>
+    <p class="lede">
+      I build robot cells in physics simulation and check them the way a
+      commissioning engineer would: cycle time, joint torque, tracking error,
+      and payload limits.
+    </p>
+    <nav class="links" aria-label="Profiles">
+      <a href="https://github.com/ALGuea">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="section-title">Projects</h2>
+    <div class="grid">
+
+      <article class="card featured">
+        <div class="media">
+          <video data-loop muted loop playsinline preload="metadata"
+                 poster="assets/palletizing-cell/poster.jpg"
+                 aria-label="A UR10e lifts a carton off the conveyor and stacks it on the pallet">
+            <source src="assets/palletizing-cell/loop.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href="https://github.com/ALGuea/MotionPlanner">UR10e palletizing cell</a></h3>
+          <p>
+            A UR10e with a vacuum gripper stacks a 24-carton pallet from a live
+            conveyor. Everything runs in MuJoCo physics, through torque-limited
+            joint servos. A sweep over 90 full pallets finds the heaviest
+            carton at each speed.
+          </p>
+          <dl class="stats">
+            <div><dt>Cartons per hour</dt><dd>467</dd></div>
+            <div><dt>Placement</dt><dd>≤ 0.2 mm</dd></div>
+            <div><dt>Tracking</dt><dd>0.47 mrad</dd></div>
+          </dl>
+          <ul class="tags" aria-label="Tools">
+            <li>MuJoCo</li><li>Python</li><li>UR10e</li><li>Motion planning</li>
+          </ul>
+          <p class="more" aria-hidden="true">Read the case study <span>→</span></p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 A.L. Gue</p>
+  </footer>
+
+  <script>
+    // Play each loop only while it is on screen, and never when the visitor
+    // asks for reduced motion. Without JavaScript the poster image shows.
+    const videos = document.querySelectorAll('video[data-loop]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const visible = new WeakMap();
+    const sync = (v) => {
+      if (visible.get(v) && !reduce.matches) v.play().catch(() => {});
+      else v.pause();
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) { visible.set(e.target, e.isIntersecting); sync(e.target); }
+    }, { threshold: 0.25 });
+    videos.forEach((v) => io.observe(v));
+    reduce.addEventListener('change', () => videos.forEach(sync));
+  </script>
+</body>
+</html>
